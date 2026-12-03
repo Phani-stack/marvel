@@ -2,8 +2,10 @@ import asyncio
 import json
 import logging
 import math
+import os
 import random
 import secrets
+import shutil
 import sqlite3
 import time
 import uuid
@@ -20,7 +22,14 @@ from pydantic import BaseModel, Field
 logger = logging.getLogger("marvel_auction")
 
 ROOT = Path(__file__).resolve().parent
-DATABASE = ROOT / "marvel_characters.db"
+SOURCE_DATABASE = ROOT / "marvel_characters.db"
+if os.environ.get("VERCEL"):
+    # Vercel's project folder is read-only; /tmp is the only writable place.
+    DATABASE = Path("/tmp/marvel_characters.db")
+    if not DATABASE.exists() and SOURCE_DATABASE.exists():
+        shutil.copy(SOURCE_DATABASE, DATABASE)
+else:
+    DATABASE = SOURCE_DATABASE
 IMAGE_DIR = ROOT / "marvel_characters"
 STATIC_DIR = ROOT / "static"
 QUARTERS_PER_CRORE = 4
@@ -39,7 +48,10 @@ def connect_db() -> Generator[sqlite3.Connection, None, None]:
     db = sqlite3.connect(DATABASE, timeout=10)
     db.row_factory = sqlite3.Row
     db.execute("PRAGMA foreign_keys = ON")
-    db.execute("PRAGMA journal_mode = WAL")  # Fix 13: avoid "database is locked"
+    try:
+        db.execute("PRAGMA journal_mode = WAL")  # avoid "database is locked"
+    except sqlite3.OperationalError:
+        pass
     try:
         yield db
         db.commit()
