@@ -101,31 +101,43 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .char-scores{display:flex;gap:16px}
 .score-item .val{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
 .score-item .lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3)}
-.char-desc{font-size:12px;color:var(--t2);line-height:1.6;overflow-y:auto;max-height:80px;flex-shrink:0}
+
 .bid-footer{border-top:1px solid var(--b1);background:var(--s1)}
 .result-banner{padding:12px 20px;border-bottom:1px solid var(--b1);background:var(--s2);font-size:13px;font-weight:600}
 .paused-bar{padding:9px 20px;border-bottom:1px solid var(--b1);background:var(--s2);font-size:12px;font-weight:600;color:var(--warn);text-align:center}
 .disq-bar{padding:9px 20px;border-bottom:1px solid var(--b1);background:rgba(201,124,16,.08);font-size:12px;font-weight:600;color:var(--warn);text-align:center}
-.bid-main{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:16px 20px}
+.bid-main{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 24px 16px}
+.bid-info{min-width:0;display:flex;flex-direction:column;gap:14px}
 .bid-label-txt{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3)}
-.bid-amount{font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.bid-leader{font-size:11px;color:var(--t2);margin-top:2px}
+.bid-amount{display:inline-block;transform-origin:left center;font-size:clamp(30px,4.2vw,42px);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-top:2px;font-variant-numeric:tabular-nums}
+.holder{min-width:0;padding:10px 14px;border:1px solid var(--b1);background:var(--s2);border-radius:var(--r2);transition:border-color .25s,background .25s}
+.holder.you{border-color:rgba(61,158,106,.55);background:rgba(61,158,106,.09)}
+.holder-name{margin-top:2px;font-size:clamp(19px,2.8vw,28px);font-weight:800;letter-spacing:-.025em;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.holder.empty .holder-name{font-size:16px;font-weight:600;color:var(--t3);letter-spacing:0}
+.you-tag{color:var(--ok);font-weight:700}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.09)}100%{transform:scale(1)}}
+@keyframes holderpop{0%{transform:scale(1);box-shadow:0 0 0 0 rgba(230,57,70,.45)}40%{transform:scale(1.02)}100%{transform:scale(1);box-shadow:0 0 0 12px rgba(230,57,70,0)}}
+@keyframes tick{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@keyframes ringglow{0%,100%{filter:drop-shadow(0 0 0 rgba(230,57,70,0))}50%{filter:drop-shadow(0 0 6px rgba(230,57,70,.7))}}
+.bump{animation:bump .4s ease-out}
+.holder.bump{animation:holderpop .6s ease-out}
 .timer-col{text-align:right;flex-shrink:0}
-.timer-ring-wrap{position:relative;width:72px;height:72px;flex-shrink:0}
-.timer-ring-wrap svg{width:72px;height:72px;transform:rotate(-90deg)}
+.timer-ring-wrap{position:relative;width:88px;height:88px;flex-shrink:0}
+.timer-ring-wrap.urgent{animation:ringglow 1s ease-in-out infinite}
+.timer-ring-wrap svg{width:88px;height:88px;transform:rotate(-90deg)}
 .ring-track{fill:none;stroke:var(--b1);stroke-width:3}
-.ring-fill{fill:none;stroke:var(--t1);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .2s linear,stroke .3s}
+.ring-fill{fill:none;stroke:var(--t1);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
 .ring-fill.urgent{stroke:var(--accent)}
-.ring-num{position:absolute;inset:0;display:grid;place-items:center;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
-.ring-num.urgent{color:var(--accent)}
+.ring-num{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.ring-num.urgent{color:var(--accent);animation:tick 1s ease-in-out infinite}
 .ring-lbl{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);text-align:center;margin-top:4px}
-.prog-bar{height:2px;background:var(--b1);overflow:hidden}
+.prog-bar{height:3px;background:var(--b1);overflow:hidden}
 .prog-fill{height:100%;background:var(--t3);transition:width .2s linear}
 .prog-fill.urgent{background:var(--accent)}
-.bid-actions{display:flex;gap:8px;padding:0 20px 16px;flex-wrap:wrap}
-.bid-actions button{flex:1;min-width:130px}
-.outbid-note{padding:0 20px 10px;font-size:12px;color:var(--warn);font-weight:500}
-.maxpick-note{padding:0 20px 10px;font-size:12px;color:var(--accent);font-weight:500}
+.bid-actions{display:flex;gap:10px;padding:4px 24px 22px;flex-wrap:wrap}
+.bid-actions button{flex:1;min-width:130px;padding:15px 18px;font-size:15px;border-radius:var(--r2)}
+
+.maxpick-note{padding:0 24px 10px;font-size:12px;color:var(--accent);font-weight:500}
 .tab-bar{display:flex;gap:2px;padding:3px;background:var(--s2);border-radius:var(--r2);border:1px solid var(--b1)}
 .tab-btn{flex:1;padding:6px 8px;font-size:12px;font-weight:600;border-radius:var(--r1);border:none;background:transparent;color:var(--t2);cursor:pointer;transition:background .1s,color .1s;text-align:center;white-space:nowrap}
 .tab-btn.active{background:var(--s1);color:var(--t1);border:1px solid var(--b1)}
@@ -209,19 +221,21 @@ button:disabled{opacity:.35;cursor:not-allowed}
   .tier-badge{top:6px;left:6px;padding:2px 5px;font-size:10px}
   .char-info{padding:12px;gap:7px}
   .char-name{font-size:18px}
-  .char-desc{max-height:44px;font-size:11px}
   .score-item .val{font-size:16px}
   .side-col{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .form-grid .full{grid-column:auto}
-  .timer-ring-wrap{width:56px;height:56px}
-  .timer-ring-wrap svg{width:56px;height:56px}
-  .ring-num{font-size:16px}
-  .bid-amount{font-size:22px}
-  .bid-main{padding:10px 14px;gap:10px}
-  .bid-actions{padding:0 14px 14px}
-  .bid-actions button{padding:14px 12px;font-size:15px;min-width:0}
-  .outbid-note,.maxpick-note{padding:0 14px 8px}
+  .timer-ring-wrap{width:68px;height:68px}
+  .timer-ring-wrap svg{width:68px;height:68px}
+  .ring-num{font-size:20px}
+  .bid-amount{font-size:28px}
+  .bid-main{padding:14px;gap:12px}
+  .bid-info{gap:10px}
+  .holder{padding:8px 12px}
+  .holder-name{font-size:19px}
+  .bid-actions{padding:2px 14px 14px;gap:8px}
+  .bid-actions button{padding:15px 12px;font-size:15px;min-width:0}
+  .maxpick-note{padding:0 14px 8px}
   .result-banner,.paused-bar{padding:10px 14px}
   #finished-panel{padding:14px}
   .modal{padding:0}
@@ -318,10 +332,15 @@ button:disabled{opacity:.35;cursor:not-allowed}
               <div id="disq-bar" class="disq-bar hidden"></div>
               <div id="bid-section">
                 <div class="bid-main">
-                  <div>
-                    <div class="bid-label-txt" id="bid-label">Opening bid</div>
-                    <div class="bid-amount num" id="bid-amount">—</div>
-                    <div class="bid-leader" id="bid-leader"></div>
+                  <div class="bid-info">
+                    <div>
+                      <div class="bid-label-txt" id="bid-label">Opening bid</div>
+                      <div class="bid-amount num" id="bid-amount">—</div>
+                    </div>
+                    <div class="holder empty" id="holder">
+                      <div class="bid-label-txt">Highest bidder</div>
+                      <div class="holder-name" id="bid-leader">No bids yet</div>
+                    </div>
                   </div>
                   <div class="timer-col">
                     <div class="timer-ring-wrap">
@@ -332,7 +351,6 @@ button:disabled{opacity:.35;cursor:not-allowed}
                   </div>
                 </div>
                 <div class="prog-bar"><div class="prog-fill" id="prog-fill" style="width:100%"></div></div>
-                <div id="outbid-note" class="outbid-note hidden">You were outbid. Raise to stay in.</div>
                 <div id="maxpick-note" class="maxpick-note hidden">You have reached your maximum of 10 picks.</div>
                 <div class="bid-actions">
                   <button class="btn-primary" id="btn-opening" data-bid="opening">Bid opening price</button>
@@ -457,6 +475,8 @@ let prevChar    = null;
 let prevResult  = null;
 let prevHighest = null;
 let wasUrgent   = false;
+let prevBidKey  = null;
+function bump(el) { if (!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
 
 function charImgSrc(name) { return `/images/${encodeURIComponent(name)}`; }
 
@@ -552,6 +572,7 @@ function updateTimer(state) {
 
   ringFill.style.strokeDashoffset = circ*(1-pct);
   ringFill.classList.toggle('urgent', urgent);
+  ringFill.closest('.timer-ring-wrap').classList.toggle('urgent', urgent);
   if (urgent && !wasUrgent) { sfx.urgent(); wasUrgent=true; }
   if (!urgent) wasUrgent=false;
 
@@ -654,13 +675,23 @@ function renderState(state) {
         <div class="char-scores">
           <div class="score-item"><div class="val num">${formatCr(c.base_price_quarters)}</div><div class="lbl">Opening</div></div>
         </div>
-        <p class="char-desc">${esc(c.info)}</p>
       </div>`;
 
     const hasBid = state.highest_bid_quarters > 0;
     $('#bid-label').textContent   = hasBid ? 'Current bid' : 'Opening bid';
     $('#bid-amount').textContent  = formatCr(hasBid ? state.highest_bid_quarters : c.base_price_quarters);
-    $('#bid-leader').textContent  = state.highest_bidder_name ? `Leading: ${state.highest_bidder_name}` : '';
+    const holder = $('#holder');
+    if (state.highest_bidder_name) {
+      $('#bid-leader').innerHTML = esc(state.highest_bidder_name) + (state.is_highest_bidder ? ' <span class="you-tag">(you)</span>' : '');
+    } else {
+      $('#bid-leader').textContent = 'No bids yet';
+    }
+    holder.classList.toggle('you', !!state.is_highest_bidder);
+    holder.classList.toggle('empty', !state.highest_bidder_name);
+    $('#btn-opening').textContent = `Bid ${formatCr(c.base_price_quarters)}`;
+    const bidKey = `${c.id}|${state.highest_bid_quarters}|${state.highest_bidder_name}`;
+    if (hasBid && bidKey !== prevBidKey) { bump($('#bid-amount')); bump(holder); bump($('.timer-ring-wrap')); }
+    prevBidKey = bidKey;
 
     show($('#result-banner'), !!state.result);
     show($('#paused-bar'),    isPaused&&!state.result);
@@ -678,7 +709,6 @@ function renderState(state) {
     const isLeading = state.is_highest_bidder;
     show($('#btn-opening'), !hasBid && !atMax);
     show($('#btn-raise'),    hasBid && !atMax);
-    show($('#outbid-note'),  hasBid && !isLeading && !atMax && !state.result);
     show($('#maxpick-note'), atMax);
     document.querySelectorAll('[data-bid]').forEach(btn => {
       btn.disabled = !isActive || isLeading || atMax || !!state.result;
