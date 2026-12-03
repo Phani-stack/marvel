@@ -37,6 +37,7 @@ hr{border:none;border-top:1px solid var(--b1)}
 #conn-label{font-size:12px;color:var(--t3)}
 #conn-label.live{color:var(--ok)}
 #conn-label.retry{color:var(--warn)}
+.top-right{display:flex;align-items:center;gap:10px}
 button,input,select{font:inherit}
 button{cursor:pointer;border-radius:var(--r2);border:1px solid var(--b1);padding:9px 15px;font-size:13px;font-weight:600;background:var(--s2);color:var(--t1);transition:background .1s,border-color .1s;white-space:nowrap;line-height:1.3}
 button:hover:not(:disabled){background:var(--s3);border-color:var(--b2)}
@@ -129,20 +130,15 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .tab-btn{flex:1;padding:6px 8px;font-size:12px;font-weight:600;border-radius:var(--r1);border:none;background:transparent;color:var(--t2);cursor:pointer;transition:background .1s,color .1s;text-align:center;white-space:nowrap}
 .tab-btn.active{background:var(--s1);color:var(--t1);border:1px solid var(--b1)}
 .tab-btn:hover:not(.active){color:var(--t1)}
-.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;padding:12px}
-.catalog-item{padding:9px 10px;border:1px solid var(--b1);border-radius:var(--r2);background:var(--s2);font-size:12px;display:flex;flex-direction:column;gap:4px}
-.catalog-char{font-weight:600;color:var(--t1);line-height:1.3}
-.catalog-meta{color:var(--t2);font-size:11px}
-.catalog-buyer{font-size:11px;color:var(--t2);font-weight:500;margin-top:1px}
-.catalog-price{font-size:11px;font-variant-numeric:tabular-nums;color:var(--t2)}
-.cat-unsold .catalog-char{color:var(--t3)}
-.catalog-item.cat-remaining{border-style:dashed}
-.catalog-empty{padding:24px;text-align:center;color:var(--t3);font-size:13px}
-.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:560px;overflow-y:auto}
-.char-grid .catalog-empty{grid-column:1/-1}
+.catalog-empty{padding:24px;text-align:center;color:var(--t3);font-size:13px;grid-column:1/-1}
+.char-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
 .char-card{border:1px solid var(--b1);border-radius:var(--r2);background:var(--s2);overflow:hidden}
 .char-card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:var(--s3)}
-.char-card-name{padding:6px 8px;font-size:12px;font-weight:600;line-height:1.3;text-align:center}
+.char-card-name{padding:6px 8px;font-size:12px;font-weight:600;line-height:1.3;text-align:center;overflow-wrap:anywhere}
+.modal{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;padding:24px}
+.modal-box{display:flex;flex-direction:column;width:100%;max-width:980px;height:min(86vh,820px);background:var(--s1);border:1px solid var(--b1);border-radius:var(--r3);overflow:hidden}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border-bottom:1px solid var(--b1);flex-shrink:0}
+.modal-body{flex:1;overflow-y:auto;padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
 .side-sec{padding:14px}
 .side-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .player-list{display:flex;flex-direction:column;gap:1px}
@@ -174,17 +170,26 @@ button:disabled{opacity:.35;cursor:not-allowed}
 .remaining-line{font-size:12px;color:var(--t3);margin-top:8px;font-variant-numeric:tabular-nums}
 #finished-panel{padding:20px}
 #finished-panel h2{margin-bottom:14px}
-.leader-tbl{width:100%;border-collapse:collapse}
-.leader-tbl th{text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--t3);padding:0 8px 8px;border-bottom:1px solid var(--b1)}
-.leader-tbl th.r{text-align:right}
-.leader-tbl td{padding:10px 8px;font-size:13px;border-bottom:1px solid var(--b1);vertical-align:top;font-variant-numeric:tabular-nums}
-.leader-tbl td.r{text-align:right;color:var(--t2)}
-.leader-tbl tr:last-child td{border-bottom:0}
-.l-rank{font-size:11px;font-weight:700;color:var(--t3);min-width:24px}
+.result-list{display:grid;gap:10px}
+.result-card{border:1px solid var(--b1);border-radius:var(--r2);background:var(--s2);padding:12px}
+.result-card.winner{border-color:rgba(61,158,106,.55)}
+.result-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.result-rank{width:28px;height:28px;border-radius:var(--r1);background:var(--s3);display:grid;place-items:center;font-size:13px;font-weight:800;flex-shrink:0}
+.result-who{flex:1;min-width:120px}
+.result-stats{display:flex;gap:14px}
+.result-stats div{text-align:center}
+.result-stats b{display:block;font-size:16px;font-variant-numeric:tabular-nums}
+.result-stats span{font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.result-sub{font-size:11px;color:var(--t2);margin:8px 0}
+.result-picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
+.result-pick{text-align:center;min-width:0}
+.result-pick img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:var(--r1);border:1px solid var(--b1);background:var(--s3);display:block}
+.rp-name{font-size:11px;font-weight:600;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.rp-bid{font-size:10px;color:var(--t3);font-variant-numeric:tabular-nums}
 .l-name{font-weight:600}
 .l-sub{font-size:11px;color:var(--t3);margin-top:2px}
 .l-disq{font-size:11px;color:var(--accent);font-weight:600;margin-top:2px}
-#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:9px 15px;border-radius:var(--r2);font-size:13px;z-index:200;white-space:nowrap;backdrop-filter:blur(10px);pointer-events:none}
+#toast{position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:var(--s2);border:1px solid var(--b2);color:var(--t1);padding:9px 15px;border-radius:var(--r2);font-size:13px;z-index:400;max-width:calc(100vw - 32px);text-align:center;backdrop-filter:blur(10px);pointer-events:none}
 .footer{text-align:center;color:var(--t3);font-size:11px;margin-top:40px}
 @media(max-width:860px){
   .room-layout{grid-template-columns:1fr}
@@ -192,23 +197,37 @@ button:disabled{opacity:.35;cursor:not-allowed}
   .char-layout{grid-template-columns:160px 1fr}
 }
 @media(max-width:600px){
-  .shell{padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px))}
-  .topbar{margin-bottom:14px}
-  .char-layout{grid-template-columns:1fr}
-  .portrait{min-height:220px;border-right:0;border-bottom:1px solid var(--b1)}
-  .portrait img{max-height:260px}
-  .room-top{flex-direction:column;align-items:flex-start}
-  .invite-row code{max-width:160px}
+  input,select{font-size:16px!important}
+  .shell{padding:10px 10px calc(10px + env(safe-area-inset-bottom,0px))}
+  .topbar{margin-bottom:12px;padding:8px 10px}
+  #conn-label{max-width:110px;text-align:right;line-height:1.2}
+  .room-top{margin-bottom:12px;gap:8px}
+  .invite-row code{max-width:150px}
+  .char-layout{grid-template-columns:112px 1fr;min-height:0}
+  .portrait{min-height:150px;border-right:1px solid var(--b1)}
+  .portrait img{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+  .tier-badge{top:6px;left:6px;padding:2px 5px;font-size:10px}
+  .char-info{padding:12px;gap:7px}
+  .char-name{font-size:18px}
+  .char-desc{max-height:44px;font-size:11px}
+  .score-item .val{font-size:16px}
   .side-col{grid-template-columns:1fr}
   .form-grid{grid-template-columns:1fr}
   .form-grid .full{grid-column:auto}
-  .timer-ring-wrap{width:60px;height:60px}
-  .timer-ring-wrap svg{width:60px;height:60px}
+  .timer-ring-wrap{width:56px;height:56px}
+  .timer-ring-wrap svg{width:56px;height:56px}
   .ring-num{font-size:16px}
-  .bid-amount{font-size:20px}
-  .bid-main{padding:12px 14px}
+  .bid-amount{font-size:22px}
+  .bid-main{padding:10px 14px;gap:10px}
   .bid-actions{padding:0 14px 14px}
-  .char-info{padding:14px}
+  .bid-actions button{padding:14px 12px;font-size:15px;min-width:0}
+  .outbid-note,.maxpick-note{padding:0 14px 8px}
+  .result-banner,.paused-bar{padding:10px 14px}
+  #finished-panel{padding:14px}
+  .modal{padding:0}
+  .modal-box{height:100%;max-width:none;border-radius:0;border:0}
+  .modal-head{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+  .char-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
@@ -217,7 +236,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
 <div class="shell">
   <header class="topbar">
     <div class="brand"><div class="brand-mark">M</div>Marvel auction</div>
-    <div id="conn-label" class="num"></div>
+    <div class="top-right"><button type="button" class="btn-ghost btn-sm" id="chars-btn">All characters</button><div id="conn-label" class="num"></div></div>
   </header>
   <main>
 
@@ -277,7 +296,7 @@ button:disabled{opacity:.35;cursor:not-allowed}
           <span id="room-badge" class="badge">Lobby</span>
           <span class="micro" id="room-sub"></span>
         </div>
-        <div class="invite-row">
+        <div class="invite-row" id="invite-row">
           <code id="invite-link"></code>
           <button class="btn-ghost btn-sm" id="copy-link">Copy invite</button>
         </div>
@@ -323,21 +342,11 @@ button:disabled{opacity:.35;cursor:not-allowed}
             </div>
           </div>
 
-          <div id="catalog-panel" class="card">
-            <div class="side-sec">
-              <div class="side-hdr"><h3>All characters</h3><span class="num muted" id="char-count" style="font-size:12px"></span></div>
-              <div id="catalog-body" class="char-grid"><div class="catalog-empty">Loading characters…</div></div>
-            </div>
-          </div>
-
           <div id="finished-panel" class="card hidden">
             <div class="micro" style="margin-bottom:6px">Auction complete</div>
             <h2>Final standings</h2>
             <hr style="margin:12px 0">
-            <table class="leader-tbl">
-              <thead><tr><th></th><th>Manager</th><th class="r">Power</th><th class="r">Fame</th><th class="r">Picks</th></tr></thead>
-              <tbody id="leaderboard"></tbody>
-            </table>
+            <div id="leaderboard" class="result-list"></div>
           </div>
 
         </div>
@@ -379,6 +388,15 @@ button:disabled{opacity:.35;cursor:not-allowed}
 
   </main>
   <footer class="footer">Fan-made Marvel auction</footer>
+</div>
+<div id="chars-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="All characters">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2>All characters <span class="num muted" id="chars-count" style="font-size:13px;font-weight:500"></span></h2>
+      <button type="button" class="btn-ghost btn-sm" id="chars-close">Close</button>
+    </div>
+    <div class="modal-body"><div id="chars-body" class="char-grid"></div></div>
+  </div>
 </div>
 <div id="toast" class="hidden"></div>
 
@@ -442,23 +460,30 @@ let wasUrgent   = false;
 
 function charImgSrc(name) { return `/images/${encodeURIComponent(name)}`; }
 
-/* ── All characters ── */
+/* ── All characters (opened from the button, not shown on the page) ── */
+let charsLoaded = false, charsLoading = false;
 async function loadCharacters() {
-  const body = $('#catalog-body');
+  if (charsLoaded || charsLoading) return;
+  charsLoading = true;
+  const body = $('#chars-body');
+  body.innerHTML = '<div class="catalog-empty">Loading characters…</div>';
   try {
     const r = await fetch('/api/characters');
     if (!r.ok) throw new Error();
     const list = (await r.json()).characters || [];
-    $('#char-count').textContent = list.length;
+    $('#chars-count').textContent = list.length;
     body.innerHTML = list.length ? list.map(c => `
       <div class="char-card">
         <img loading="lazy" src="${esc(c.image)}" alt="${esc(pretty(c.name))}" onerror="this.onerror=null;this.src='/static/no-image.svg'">
         <div class="char-card-name">${esc(pretty(c.name))}</div>
       </div>`).join('') : '<div class="catalog-empty">No characters found.</div>';
+    charsLoaded = true;
   } catch {
-    body.innerHTML = '<div class="catalog-empty">Could not load the characters.</div>';
-  }
+    body.innerHTML = '<div class="catalog-empty">Could not load the characters. Close this and try again.</div>';
+  } finally { charsLoading = false; }
 }
+function openChars()  { show($('#chars-modal'),true);  document.body.style.overflow='hidden'; loadCharacters(); }
+function closeChars() { show($('#chars-modal'),false); document.body.style.overflow=''; }
 
 /* ── Players ── */
 function renderPlayers(state) {
@@ -569,6 +594,9 @@ function renderState(state) {
   show($('#join-screen'),false);
   show($('#room-screen'),true);
   $('#invite-link').textContent = `${location.origin}/room/${roomId}`;
+  show($('#invite-row'), state.status==='lobby');   // invite link only while waiting
+  show($('#chars-btn'), !isFinished);
+  if (isFinished) closeChars();
 
   const badge = $('#room-badge');
   badge.textContent = {lobby:'Waiting',active:'Live',paused:'Paused',finished:'Finished'}[state.status]??state.status;
@@ -660,21 +688,38 @@ function renderState(state) {
     updateTimer(state);
   }
 
-  /* Leaderboard */
+  /* Final report: every manager, with everything they bought */
   if (isFinished) {
+    const byName = new Map(state.players.map(p => [p.name, p]));
     $('#leaderboard').innerHTML = state.leaderboard.map((p,i)=>{
+      const pl = byName.get(p.name);
+      const team = pl ? pl.team : [];
+      const spent = team.reduce((a,t)=>a+(t.bid_quarters||0),0);
       const disq = p.wins < minPicks;
-      return `<tr>
-        <td class="l-rank">${i+1}</td>
-        <td>
-          <div class="l-name">${esc(p.name)}</div>
-          ${disq?`<div class="l-disq">Disqualified (${p.wins} picks, min ${minPicks})</div>`:''}
-          ${p.best_value?`<div class="l-sub">Best value: ${esc(pretty(p.best_value.character_name))}</div>`:''}
-        </td>
-        <td class="r">${p.power_score}</td>
-        <td class="r">${p.fame_score}</td>
-        <td class="r">${p.wins}${disq?` *`:''}</td>
-      </tr>`;
+      const winner = i===0 && !disq;
+      return `<div class="result-card${winner?' winner':''}">
+        <div class="result-head">
+          <div class="result-rank">${i+1}</div>
+          <div class="result-who">
+            <div class="l-name">${esc(p.name)}${pl&&pl.is_you?'<span class="p-host-tag">You</span>':''} ${winner?'<span class="badge badge-live">Winner</span>':''}</div>
+            ${disq?`<div class="l-disq">Disqualified (${p.wins} picks, min ${minPicks})</div>`:''}
+          </div>
+          <div class="result-stats">
+            <div><b>${p.power_score}</b><span>Power</span></div>
+            <div><b>${p.fame_score}</b><span>Fame</span></div>
+            <div><b>${p.wins}</b><span>Picks</span></div>
+          </div>
+        </div>
+        <div class="result-sub num">Spent ${formatCr(spent)}${p.best_value?` \u00b7 Best value: ${esc(pretty(p.best_value.character_name))}`:''}</div>
+        ${team.length
+          ? `<div class="result-picks">${team.map(t=>`
+              <div class="result-pick">
+                <img loading="lazy" src="${esc(charImgSrc(t.character_name))}" alt="${esc(pretty(t.character_name))}" onerror="this.onerror=null;this.src='/static/no-image.svg'">
+                <div class="rp-name">${esc(pretty(t.character_name))}</div>
+                <div class="rp-bid">${formatCr(t.bid_quarters)}</div>
+              </div>`).join('')}</div>`
+          : `<div class="p-picks-empty">No characters bought</div>`}
+      </div>`;
     }).join('');
   }
 }
@@ -719,7 +764,6 @@ const host = (action,extra={}) => ws({type:'host_action',action,...extra});
 
 /* ── Route ── */
 if (roomId) {
-  loadCharacters();
   if (seat?.player_id) {
     fetch(`/api/rooms/${encodeURIComponent(roomId)}`)
       .then(r=>{ if(!r.ok) throw new Error('This auction could not be found.'); return r.json(); })
@@ -727,6 +771,11 @@ if (roomId) {
       .catch(err=>showJoin(err.message));
   } else {
     show($('#join-screen'),true); $('#join-room-id').textContent=roomId;
+    // Anyone with the link can still see the results of a finished auction
+    fetch(`/api/rooms/${encodeURIComponent(roomId)}`)
+      .then(r=>r.ok?r.json():null)
+      .then(s=>{ if (s && s.status==='finished') renderState(s); })
+      .catch(()=>{});
   }
 } else {
   show($('#home-screen'),true);
@@ -779,6 +828,12 @@ $('#copy-link').addEventListener('click',async()=>{
   try{ await navigator.clipboard.writeText(`${location.origin}/room/${roomId}`); toast('Invite link copied.'); }
   catch{ toast('Copy failed — select the link manually.'); }
 });
+
+/* ── All characters button ── */
+$('#chars-btn').addEventListener('click', openChars);
+$('#chars-close').addEventListener('click', closeChars);
+$('#chars-modal').addEventListener('click', e => { if (e.target === $('#chars-modal')) closeChars(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeChars(); });
 </script>
 </body>
 </html>
